@@ -1,0 +1,148 @@
+:root {
+    color-scheme: dark;
+    font-family: "Segoe UI", sans-serif;
+    background: #090b14;
+    color: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background: #090b14;
+}
+
+#canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.page-header {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(18px, 5vw, 64px);
+}
+
+.page-header a,
+.page-header button {
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 999px;
+    padding: 10px 16px;
+    background: rgb(9 11 20 / 72%);
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+}
+
+.page-header button {
+    cursor: pointer;
+}
+
+main {
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+}
+
+.intro {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 2px 24px #090b14;
+}
+
+.intro p {
+    margin: 0 0 8px;
+    color: #ffd1da;
+    font-size: clamp(14px, 2vw, 20px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.intro h1 {
+    margin: 0;
+    font-size: clamp(52px, 13vw, 150px);
+    letter-spacing: 0.04em;
+}
+
+.intro span {
+    color: rgb(255 255 255 / 72%);
+}
+
+.control-panel {
+    position: fixed;
+    z-index: 2;
+    right: clamp(16px, 4vw, 48px);
+    bottom: clamp(16px, 4vw, 48px);
+    display: grid;
+    width: min(320px, calc(100vw - 32px));
+    gap: 14px;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 16px;
+    padding: 20px;
+    background: rgb(17 19 30 / 88%);
+    box-shadow: 0 16px 48px rgb(0 0 0 / 28%);
+    backdrop-filter: blur(12px);
+}
+
+.control-panel[hidden] {
+    display: none;
+}
+
+.control-panel h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.control-panel label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.control-panel input[type="color"] {
+    width: 48px;
+    height: 32px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.control-panel .check-control {
+    justify-content: flex-start;
+}
+
+.control-panel .speed-control input {
+    width: 140px;
+}
+
+@media (max-width: 520px) {
+    .page-header {
+        padding: 14px;
+    }
+
+    .page-header a,
+    .page-header button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+}

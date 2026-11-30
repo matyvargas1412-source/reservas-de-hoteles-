@@ -1,0 +1,5 @@
+@extends('layouts.public')
+@section('title', 'Hoteles')
+@section('content')
+<section class="listing-top"><div><span class="public-eyebrow">HOSPITALIDAD CON ALMA</span><h1>Todos nuestros hoteles.</h1><p>Elige tu próxima estancia y deja que el lugar haga el resto.</p></div><a class="button button-dark" href="{{ route('home') }}#buscar">Planear mi estancia <span>→</span></a></section><section class="featured-section listing-section"><div class="featured-grid">@forelse($hoteles as $hotel)<a class="featured-card" href="{{ route('public.hoteles.show', $hotel) }}"><div class="featured-photo photo-{{ $loop->index % 5 }}"></div><span class="featured-tag">NIDO · {{ str_pad((string)$hotel->id, 2, '0', STR_PAD_LEFT) }}</span><div class="featured-copy"><span>{{ $hotel->direccion }}</span><h3>{{ $hotel->nombre }}</h3><small>{{ $hotel->habitaciones_count }} habitaciones disponibles <b>→</b></small></div></a>@empty<div class="no-featured"><span class="empty-icon">⌂</span><b>Aún no hay hoteles publicados.</b><p>Vuelve pronto para descubrir nuevas estancias.</p></div>@endforelse</div></section>
+@endsection

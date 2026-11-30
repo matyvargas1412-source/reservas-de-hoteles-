@@ -1,0 +1,5 @@
+@extends('layouts.public')
+@section('title', 'Solicitud recibida')
+@section('content')
+<section class="confirmation-page"><div class="confirmation-card"><span class="confirmation-mark">✓</span><span class="public-eyebrow">GRACIAS POR ELEGIR NIDO</span><h1>Tu solicitud ya está<br>en buenas manos.</h1><p>El hotel revisará los detalles y se comunicará contigo para confirmar la reserva.</p><div class="confirmation-details"><span>REFERENCIA <b>#{{ str_pad((string)$reserva->id, 6, '0', STR_PAD_LEFT) }}</b></span><span>HOTEL <b>{{ $reserva->habitacion->hotel->nombre }}</b></span><span>HABITACIÓN <b>{{ $reserva->habitacion->tipo }} · {{ $reserva->habitacion->numero }}</b></span><span>ESTANCIA <b>{{ $reserva->fecha_entrada->format('d/m/Y') }} — {{ $reserva->fecha_salida->format('d/m/Y') }}</b></span><span>ESTADO <b class="pending-label">Pendiente de confirmación</b></span></div><a class="button button-dark" href="{{ route('home') }}">Volver al inicio <span>→</span></a></div></section>
+@endsection

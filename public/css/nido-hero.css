@@ -1,0 +1,24 @@
+.public-hero {
+    background: #100e0b;
+}
+
+.public-hero-image {
+    background-image:
+        linear-gradient(90deg, #152c25f2 0%, #1c352ce6 39%, #16271d66 67%, #16271d08 100%),
+        url('/images/nido-hotel-sign.jpg');
+    background-position: center, right center;
+    background-repeat: no-repeat;
+    background-size: cover, auto 100%;
+}
+
+@media (max-width: 760px) {
+    .public-hero-image {
+        background-position: center, right center;
+    }
+
+    .public-hero-shade {
+        background:
+            linear-gradient(90deg, #152c25f2 0%, #1c352cd9 53%, #16271d50 100%),
+            linear-gradient(0deg, #14281f78, transparent 45%);
+    }
+}
